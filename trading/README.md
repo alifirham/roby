@@ -274,6 +274,36 @@ Pertumbuhan (Jan 2023 hingga Dis 2026, kompaun, pasaran trend emas):
 
 Dalam pasaran mendatar (seperti emas 2014 hingga 2022), jangkakan hampir 0% atau rugi sedikit.
 
+## 14. Scalping (`backtest/scalp.py`, `run_scalp.py`, `run_scalp2.py`)
+
+Sasaran: 3 hingga 5 setup sehari. 7 keluarga, 87+ konfigurasi, emas M1 2023 hingga 2026 dengan spread sebenar:
+- Opening range breakout London/NY (ikut DST)
+- Pullback EMA20 ikut trend H1
+- RSI(2) mean reversion ikut trend
+- Bollinger fade sesi Asia/malam
+- Breakout Donchian M5
+- Candle momentum
+- Breakout/fade high/low semalam
+
+**Keputusan: 0 daripada 87 konfigurasi untung.** Kos spread ≈ 0.10R hingga 0.18R setiap trade.
+
+Kelebihan SEBELUM kos (purata R/trade):
+
+| Teknik | Setup/hari | Tanpa kos | ECN (spread ~$0.15) | Akaun biasa |
+|---|---|---|---|---|
+| EMA pullback M5 | 3.4 | +0.02 | −0.06 | −0.20 |
+| RSI2 M5 | 5.9 | −0.02 | −0.08 | −0.20 |
+| BB fade Asia M5 | 5.4 | −0.02 | −0.10 | −0.25 |
+| Breakout M5 | 2.2 | +0.01 | −0.05 | −0.17 |
+| EMA pullback M15 | 1.4 | +0.04 | −0.01 | −0.10 |
+| Breakout M15 | 1.0 | +0.05 | −0.00 | −0.07 |
+| ORB NY 30 minit | 0.8 | +0.00 | −0.02 | −0.06 |
+
+Kesimpulan:
+- Pada M5, pergerakan emas hampir rawak. Kelebihan sebelum kos ≈ 0, jadi spread menjadikan semua teknik rugi.
+- Kelebihan trend mula muncul pada M15 dan menjadi jelas pada H4. Sebab itu teknik H4 berfungsi.
+- **Tiada teknik scalping 3 hingga 5 setup/hari yang lulus ujian.**
+
 ## Nota
 - Jika folder ini di-merge ke `main`, Cloudflare Pages akan serve fail ini secara awam di robysultan.pages.dev/trading/. Tiada token atau rahsia dalam fail, tapi jika mahu ia private, pindahkan ke repo lain.
 - Token bot hanya dimasukkan dalam Inputs EA di MT5 anda, bukan dalam kod.
