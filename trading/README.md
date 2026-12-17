@@ -4,6 +4,7 @@ Folder ini ada 3 benda:
 
 | Folder | Isi |
 |---|---|
+| `mt5/RobySDZoneMTF.mq5` | EA kedua: supply & demand H4 → pengesahan M15 + trend D1 (bahagian 12). |
 | `mt5/RobyTrendBreakout.mq5` | EA MT5. **Mod signal**: hantar signal ke Telegram, anda trade sendiri. **Mod auto**: EA buka dan tutup trade sendiri, dan tetap hantar ke Telegram. |
 | `backtest/` | Kod Python yang menguji 6 teknik pada data tick sebenar XAUUSD, Jan 2023 hingga Dis 2026. |
 | `results/` | Keputusan: perbandingan teknik, grid parameter, senarai 106 trade, graf ekuiti. |
@@ -233,6 +234,22 @@ Kesimpulan: entry zon **set and forget rugi**. Zon HTF + pengesahan LTF + ikut t
 | Breakout + S/D, pasaran trend (2023 hingga 2026) | ~$1.60 | ~$30 | 3% | ~0% |
 | Breakout, pasaran mendatar (2014 hingga 2022) | −$0.34 | ~$8 | 25% | ~0% |
 | Breakout + S/D + SnR | ~$0.51 | ~$8 | 56% | **28%** |
+
+## 12. EA kedua: `mt5/RobySDZoneMTF.mq5` (supply & demand H4 → M15)
+
+Peraturan sama dengan `backtest/sd_mtf.py` (set tengah dalam bahagian 10):
+1. **Zon H4:** candle impuls badan ≥ 1.5 × ATR(14) dan tutup melepasi julat candle sebelumnya (base). Demand = low base hingga badan atas base. Supply sebaliknya. Zon hidup 60 bar H4 (~10 hari), sentuhan pertama sahaja.
+2. **Trend D1:** demand hanya bila tutup D1 semalam > EMA200, supply hanya bila < EMA200.
+3. **Pengesahan M15:** selepas harga sentuh zon, dalam masa 24 jam, M15 tutup melepasi tertinggi 8 bar sebelumnya (BOS). Masuk market pada bar seterusnya. Zon batal jika M15 tutup melepasi distal.
+4. **SL** = hujung harga sejak sentuh ± 0.1 ATR. **TP** = 3R. Tutup selepas 120 jam.
+
+Ciri-ciri:
+- Zon dilukis di carta (hijau = demand, merah = supply). Panel tunjuk zon aktif dan zon yang sedang tunggu BOS.
+- Bila EA dimulakan semula, zon dibina semula dari sejarah. Posisi EA yang sedia terbuka diambil semula.
+- Mod signal / auto, Telegram, had trade serentak (`InpMaxOpen`, lalai 3), penapis spread.
+- Lalai untuk akaun cent kecil: `InpRiskPercent` = 5, `InpMaxRiskAtMinLot` = 10. **Untuk EA breakout (`RobyTrendBreakout`), tukar `InpMaxRiskAtMinLot` ke 10 juga.** Jika tidak, EA itu langkau trade kerana 0.01 lot sudah > 3% akaun 1000 USC.
+- Pasang **kedua-dua EA pada carta XAUUSD berasingan** (atau carta yang sama dalam dua tetingkap). Magic number sudah berbeza (240417 dan 240418).
+- Dalam Strategy Tester: pilih mod Auto trade, model "Every tick based on real ticks", dan tempoh 2023 hingga sekarang. Sasaran ~1 trade sebulan, PF sekitar 1.3 hingga 1.6.
 
 ## Nota
 - Jika folder ini di-merge ke `main`, Cloudflare Pages akan serve fail ini secara awam di robysultan.pages.dev/trading/. Tiada token atau rahsia dalam fail, tapi jika mahu ia private, pindahkan ke repo lain.
