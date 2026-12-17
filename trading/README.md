@@ -138,6 +138,27 @@ python3 run_all.py                     # ~2 minit, tulis ke ../results/
 ```
 Fail utama: `bt.py` (enjin simulasi M1 + kos), `strats.py` (6 teknik; `trend_breakout` = teknik yang dipilih).
 
+## 8. Kajian news (NFP, CPI, FOMC dan lain-lain)
+
+Kalendar: ForexFactory, news USD high-impact, Jan 2023 hingga Jan 2026 (kod: `backtest/news.py`, `backtest/run_news.py`, hasil dalam `results/news_grid.csv`). Masa news disemak dengan data harga: emas bergerak purata $13 dalam minit pertama NFP/CPI, dan spread naik 2×.
+
+4 cara diuji, 132 kombinasi (arah ikut kejutan Actual vs Forecast, ikut momentum awal, breakout julat awal, lawan lonjakan):
+
+| Cara | Keputusan |
+|---|---|
+| Ikut kejutan data (USD kuat → SELL emas) | Rugi (−0.08R hingga −0.24R setiap trade) |
+| Ikut momentum minit awal | Rugi |
+| Lawan lonjakan (fade) | Rugi |
+| Breakout julat 15 minit pertama, NFP/CPI/FOMC sahaja | Untung tipis, +0.21R, 81 trade, **tidak signifikan** (t = 1.86) |
+
+Hanya 4% konfigurasi untung pada kedua-dua tempoh IS dan OOS. Itu lebih kurang sama dengan nasib.
+
+Untuk breakout news yang untung tipis tu:
+- Kelebihannya makin hilang: +8.6R (2023), +5.1R (2024), +1.5R (2025).
+- Kalau spread broker masa news +$2, untungnya jadi hampir sifar.
+
+Kesimpulan: **tiada teknik news yang cukup kukuh untuk dijadikan signal.** News juga tidak perlu jadi penapis untuk teknik H4. Trade H4 yang berlaku selepas NFP/CPI/FOMC purata +0.90R, berbanding +0.75R untuk trade lain.
+
 ## Nota
 - Jika folder ini di-merge ke `main`, Cloudflare Pages akan serve fail ini secara awam di robysultan.pages.dev/trading/. Tiada token atau rahsia dalam fail, tapi jika mahu ia private, pindahkan ke repo lain.
 - Token bot hanya dimasukkan dalam Inputs EA di MT5 anda, bukan dalam kod.
