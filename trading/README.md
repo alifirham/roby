@@ -1,0 +1,143 @@
+# Teknik trade XAUUSD di MT5: Breakout Trend H4 + EMA200 D1
+
+Folder ini ada 3 benda:
+
+| Folder | Isi |
+|---|---|
+| `mt5/RobyTrendBreakout.mq5` | EA MT5. **Mod signal**: hantar signal ke Telegram, anda trade sendiri. **Mod auto**: EA buka dan tutup trade sendiri, dan tetap hantar ke Telegram. |
+| `backtest/` | Kod Python yang menguji 6 teknik pada data tick sebenar XAUUSD, Jan 2023 hingga Dis 2026. |
+| `results/` | Keputusan: perbandingan teknik, grid parameter, senarai 106 trade, graf ekuiti. |
+
+> **Amaran jujur.** Backtest bukan jaminan. Teknik ini untung kerana emas banyak bergerak dalam trend dari 2023 hingga 2026. Jika pasaran jadi mendatar untuk tempoh lama, ia akan rugi sedikit demi sedikit (contohnya Feb hingga Nov 2026 hampir rata). Mula di akaun **demo** sekurang-kurangnya 1 hingga 2 bulan.
+
+---
+
+## 1. Teknik yang dipilih (peraturan penuh)
+
+Semua dikira pada bar yang **sudah tutup**. Tiada "rasa", tiada lukis zon.
+
+1. **Trend (carta D1):** tutup D1 semalam **di atas EMA200** → cari BUY sahaja. **Di bawah EMA200** → cari SELL sahaja.
+2. **Pencetus (carta H4):** bila bar H4 tutup **di atas paras tertinggi 40 bar H4 sebelumnya** (untuk BUY), atau **di bawah paras terendah 40 bar** (untuk SELL).
+3. **Masuk:** harga pasaran sebaik sahaja bar H4 baru dibuka.
+4. **Stop loss:** 2 × ATR(14) H4 dari harga tutup bar signal.
+5. **Take profit:** 3 × jarak SL (3R).
+6. **Had masa:** tutup trade jika belum kena SL/TP selepas 15 hari.
+7. **Satu trade pada satu masa.** Signal baru tidak diambil selagi trade sebelum ini belum tamat.
+8. **Risiko:** 1% akaun setiap trade (lot dikira ikut jarak SL).
+
+Kenapa teknik ini masuk akal: "time-series momentum" (harga yang sedang trend cenderung terus bergerak ke arah sama) ialah antara kesan yang paling banyak dikaji untuk komoditi dan forex. Timeframe H4 juga penting: SL besar (purata ~$40), jadi spread $0.3 hingga $0.6 hanya ~1% daripada risiko. Scalping M5 pula hilang 5% hingga 20% risiko pada spread setiap trade.
+
+## 2. Keputusan backtest (XAUUSD, 2 Jan 2023 hingga 4 Dis 2026)
+
+Data: tick Dukascopy (1.39 juta bar M1) dengan **spread bid/ask sebenar** + $0.10 spread tambahan + $0.05 slippage setiap sisi. Signal dikira pada TF tinggi, SL/TP disemak minit demi minit. Jika SL dan TP kena dalam minit yang sama, dikira kalah.
+
+### Perbandingan 6 teknik (unit R: 1R = jumlah yang dirisikokan setiap trade)
+
+| Teknik | Trade/bulan | Menang | Profit factor | Purata/trade | Jumlah | Drawdown maks |
+|---|---|---|---|---|---|---|
+| A. Breakout julat Asia (M5) | 12.7 | 41% | 1.02 | +0.01R | +5R | 43R |
+| B. Trend + pullback RSI (M15) | 25.7 | 34% | 0.87 | −0.09R | −106R | 135R |
+| C. Zon supply/demand M15, ikut trend H1 | 8.7 | 30% | 0.83 | −0.13R | −52R | 69R |
+| C. Zon supply/demand M5, ikut trend H1 | 19.2 | 23% | 0.56 | −0.35R | −317R | 317R |
+| D. Donchian H1 tanpa penapis | 10.1 | 28% | 1.08 | +0.06R | +26R | 38R |
+| **E. Breakout trend H4 + EMA200 D1** | **2.3** | **44%** | **2.11** | **+0.61R** | **+65R** | **6R** |
+
+Pengajaran penting: **entry zon M5/M15 (macam gaya "Zone Sultan") rugi bila diuji secara sistematik dengan kos sebenar.** Zon yang nampak cantik dalam screenshot ialah zon yang menang. Zon yang kena SL jarang di-post.
+
+### Teknik E secara terperinci
+
+| Tahun | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|
+| Untung (R) | +9.8 | +13.7 | +30.5 | +10.8 |
+
+- 106 trade (89 BUY, 17 SELL). BUY +59.6R, SELL +5.1R. SELL pun untung semasa emas jatuh pada 2026.
+- Kalah berturut-turut paling panjang: 6. Bulan untung 30, bulan rugi 15.
+- **Ujian out-of-sample:** parameter dipilih dari 2023 hingga 2024, kemudian diuji pada 2025 hingga 2026. Untung pada **100%** daripada 54 kombinasi parameter yang diuji. Bermaksud tiada "parameter ajaib". Teknik ini stabil.
+- **Stress test kos:** spread +$2.00 dan slippage $0.50 → masih PF 1.86, +52R.
+- **Swap belum dikira** dalam backtest. Anggaran kasar swap BUY emas (~$0.3 hingga $0.6/oz/malam × ~5 malam) ≈ 0.05R hingga 0.07R setiap trade. Purata jatuh dari +0.61R ke ~+0.55R. Masih untung, tapi semak swap broker anda.
+- **Monte Carlo (5,000 susunan trade rawak):** drawdown median 7R, 95% kes ≤ 12R, 99% kes ≤ 14R.
+
+| Risiko/trade | Pertumbuhan 4 tahun (kompaun) | Drawdown maks |
+|---|---|---|
+| 0.5% | ×1.38 | 3% |
+| **1%** | **×1.87** | **6%** |
+| 2% | ×3.37 | 11% |
+
+Jangkaan realistik: purata **2 signal sebulan**, ~**+15% hingga 20% setahun pada risiko 1%**, dengan tempoh berbulan-bulan yang rata. Bukan teknik "kaya cepat". Teknik ini untuk akaun yang tahan lama.
+
+![ekuiti](results/ekuiti.png)
+
+## 3. Saiz akaun: baca bahagian ini dulu
+
+Untuk XAUUSD, 0.01 lot = 1 oz, jadi setiap $1 pergerakan = $1 untung/rugi. SL teknik ini besar:
+
+| | Jarak SL | Rugi jika kena SL pada 0.01 lot |
+|---|---|---|
+| Median 2023 hingga 2026 | ~$28 | ~$28 |
+| Hujung 2026 (volatiliti tinggi) | $55 hingga $87 | $55 hingga $87 |
+
+Maksudnya, untuk risiko 1% dengan lot minimum 0.01, anda perlu akaun ~**$3,000 hingga $8,000**. Dengan akaun ~$800, satu SL boleh makan 7% hingga 11% akaun. **Itu terlalu tinggi.**
+
+Pilihan:
+- **Akaun cent** (contohnya Exness Standard Cent): 0.01 lot = 0.01 oz. Akaun $800 jadi 80,000 USC, dan risiko 1% boleh dikira dengan tepat. **Disyorkan untuk mula.**
+- Broker yang benarkan lot 0.001.
+- EA ada perlindungan `InpMaxRiskAtMinLot` (lalai 3%): jika lot minimum melebihi risiko ini, EA **tidak masuk** dan beritahu di Telegram.
+
+## 4. Pasang platform signal (Telegram) + EA
+
+### a. Bot Telegram (5 minit)
+1. Di Telegram, buka **@BotFather** → `/newbot` → beri nama → salin **token** (`123456:ABC...`).
+2. Pilih ke mana signal dihantar:
+   - **Ke diri sendiri:** hantar apa-apa mesej kepada bot anda. Kemudian buka `https://api.telegram.org/bot<TOKEN>/getUpdates` di browser. Salin nombor `"chat":{"id":...}`.
+   - **Ke channel (contohnya channel VIP):** tambah bot sebagai **admin** channel. Chat ID = `@namachannel`, atau ID nombor yang bermula `-100...` untuk channel private.
+
+### b. MT5 (Windows / VPS)
+1. MT5 → **File → Open Data Folder** → `MQL5/Experts/` → salin `RobyTrendBreakout.mq5` ke situ.
+2. Buka **MetaEditor** (F4) → buka fail → **Compile** (F7). Mesti 0 error. *(Fail ini belum dicompile oleh saya kerana tiada MetaEditor di sini. Jika ada error, hantar mesej error kepada saya.)*
+3. MT5 → **Tools → Options → Expert Advisors** → tanda **Allow WebRequest for listed URL** → tambah `https://api.telegram.org`.
+4. Buka carta **XAUUSD** (mana-mana TF, EA guna H4 dan D1 sendiri) → seret EA ke carta.
+5. Tab **Inputs**:
+   - `Mod` = **Signal sahaja** (mula di sini) atau **Auto trade**.
+   - `Token bot` dan `Chat ID` dari langkah a.
+   - Biarkan bahagian "Teknik" pada nilai lalai.
+6. Tab **Common** → tanda **Allow Algo Trading**. Butang **Algo Trading** di toolbar mesti hijau.
+7. Anda akan terima mesej "aktif" di Telegram. Panel di carta tunjuk trend D1 dan paras breakout semasa.
+
+Mesej signal kelihatan begini:
+```
+Roby Trend H4 | SIGNAL BUY XAUUSD
+Masuk (market): ~4012.35
+SL: 3955.10  (57.25)
+TP: 4184.10  (171.75, 3.0R)
+Sebab: tutup PERIOD_H4 atas tertinggi 3998.20 40 bar; trend PERIOD_D1 NAIK: harga > EMA200
+Risiko cadangan: 1.0% akaun. Tutup sendiri jika belum kena dalam 15 hari.
+```
+Bila trade tamat, mesej `DITUTUP (kena TP / kena SL / had masa)` dihantar dengan keputusan dalam R.
+
+### c. Auto trade 24/5
+EA hanya jalan selagi MT5 terbuka. Untuk auto trade, guna **VPS** (MQL5 VPS terus dari MT5 ~USD 10/bulan, atau VPS Windows broker). Telefon MT5 **tidak boleh** jalankan EA.
+
+## 5. Sahkan sendiri di MT5 Strategy Tester (wajib sebelum duit sebenar)
+1. **View → Strategy Tester** → Expert: `RobyTrendBreakout` → Symbol: XAUUSD broker anda → Model: **Every tick based on real ticks** → Tarikh: 2023.01.01 hingga hari ini.
+2. Inputs: `Mod` = **Auto trade** (mod signal tidak buka trade dalam tester).
+3. Bandingkan dengan jadual di atas. Angka tidak akan sama 100% (waktu server D1 broker, spread, swap), tapi corak sepatutnya serupa: ~100 trade, PF > 1.5.
+4. **Swap:** trade dipegang median ~4 hari (kalah ~2 hari, menang ~7 hari, maksimum 15 hari). Swap BUY emas biasanya negatif. Semak nilai swap broker anda, atau guna akaun swap-free.
+
+## 6. Pelan cadangan
+1. Minggu 1: Strategy Tester + EA mod **signal** di akaun demo.
+2. Bulan 1 hingga 2: mod **auto** di akaun demo/cent. Pastikan setiap mesej Telegram sepadan dengan trade.
+3. Selepas itu: akaun sebenar, risiko **0.5% hingga 1%**. Jangan naikkan risiko selepas beberapa kali menang.
+4. Lebih banyak signal: pasang EA yang sama pada pair lain (EURUSD, GBPJPY, XAGUSD, US30, NAS100), **satu carta setiap simbol, magic number berbeza**. Backtest setiap simbol di Strategy Tester dulu. Kod saya hanya diuji pada emas.
+
+## 7. Ulang backtest
+```bash
+cd trading/backtest
+pip install pandas numpy matplotlib
+./fetch_data.sh 2023 2024 2025 2026     # ~1.5 GB muat turun, hasil ~85 MB CSV M1
+python3 run_all.py                     # ~2 minit, tulis ke ../results/
+```
+Fail utama: `bt.py` (enjin simulasi M1 + kos), `strats.py` (6 teknik; `trend_breakout` = teknik yang dipilih).
+
+## Nota
+- Jika folder ini di-merge ke `main`, Cloudflare Pages akan serve fail ini secara awam di robysultan.pages.dev/trading/. Tiada token atau rahsia dalam fail, tapi jika mahu ia private, pindahkan ke repo lain.
+- Token bot hanya dimasukkan dalam Inputs EA di MT5 anda, bukan dalam kod.
