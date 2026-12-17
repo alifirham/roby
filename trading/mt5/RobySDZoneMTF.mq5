@@ -411,6 +411,8 @@ void OnSignal(const Zone &z, const double ref, const double sl, const double tp)
                              (side > 0 ? "demand" : "supply"), EnumToString(InpHTF), Px(MathMin(z.prox, z.dist)), Px(MathMax(z.prox, z.dist)),
                              EnumToString(InpLTF), InpBOSBars, (side > 0 ? "NAIK" : "TURUN"),
                              InpMaxHoldHours);
+   double lateMax = entry + side * 0.5 * MathAbs(entry - sl);
+   msg += StringFormat("\nTerlepas? Masih boleh masuk (SL/TP sama) selagi harga belum melepasi %s dan SL/TP belum kena.", Px(lateMax));
    ulong ticket = 0;
    if(InpMode == RUN_AUTO_TRADE)
      {

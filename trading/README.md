@@ -251,6 +251,29 @@ Ciri-ciri:
 - Pasang **kedua-dua EA pada carta XAUUSD berasingan** (atau carta yang sama dalam dua tetingkap). Magic number sudah berbeza (240417 dan 240418).
 - Dalam Strategy Tester: pilih mod Auto trade, model "Every tick based on real ticks", dan tempoh 2023 hingga sekarang. Sasaran ~1 trade sebulan, PF sekitar 1.3 hingga 1.6.
 
+## 13. Signal sahaja (trade manual)
+
+Gabungan breakout + S/D: **0.75 signal seminggu** (~3 sebulan). Dalam 205 minggu: 89 minggu tiada signal, 83 minggu 1 signal, 28 minggu 2 signal, 5 minggu 3 signal.
+
+**Separuh signal (77/154) keluar antara 00:00 hingga 07:00 waktu Malaysia**, iaitu sesi New York. Signal waktu ini memberi 58R daripada 82R. Jika semua signal malam dibuang, untung jatuh ke 24R.
+
+Tapi trade H4 bergerak perlahan. Ujian **masuk lewat pada 07:00 pagi** (SL/TP sama, hanya jika harga belum lari > 0.5R dari harga signal, dan trade belum tamat):
+- 73/77 signal malam masih boleh diambil.
+- Hasil 57.0R, berbanding 58.2R jika masuk tepat.
+- **Jumlah manual: 80.9R, berbanding 82.0R auto.** Hampir tiada beza.
+
+Sebab itu mesej signal kini ada baris "Masih boleh masuk selagi harga belum melepasi X".
+
+Pertumbuhan (Jan 2023 hingga Dis 2026, kompaun, pasaran trend emas):
+
+| Risiko/trade | Setahun | Sebulan | DD maks |
+|---|---|---|---|
+| 1% | ~22% | ~1.7% | 8% |
+| 2% | ~47% | ~3.3% | 15% |
+| 5% | ~135% | ~7.4% | 35% |
+
+Dalam pasaran mendatar (seperti emas 2014 hingga 2022), jangkakan hampir 0% atau rugi sedikit.
+
 ## Nota
 - Jika folder ini di-merge ke `main`, Cloudflare Pages akan serve fail ini secara awam di robysultan.pages.dev/trading/. Tiada token atau rahsia dalam fail, tapi jika mahu ia private, pindahkan ke repo lain.
 - Token bot hanya dimasukkan dalam Inputs EA di MT5 anda, bukan dalam kod.

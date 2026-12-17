@@ -352,6 +352,8 @@ void CheckSignal()
                              EnumToString(InpTrendTF), (trend > 0 ? "NAIK: harga >" : "TURUN: harga <"), InpTrendEMA,
                              InpRiskPercent, InpMaxHoldHours / 24);
 
+   double lateMax = entry + side * 0.5 * MathAbs(entry - sl);
+   msg += StringFormat("\nTerlepas? Masih boleh masuk (SL/TP sama) selagi harga belum melepasi %s dan SL/TP belum kena.", Px(lateMax));
    if(InpMode == RUN_AUTO_TRADE)
      {
       double spread = ask - bid;
