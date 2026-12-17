@@ -221,6 +221,19 @@ Ujian kestabilan, **H4 zon → M15 BOS + EMA200 D1** (72 kombinasi k, RR, BOS, b
 
 Kesimpulan: entry zon **set and forget rugi**. Zon HTF + pengesahan LTF + ikut trend D1 **positif dan stabil**, tapi belum terbukti. Sesuai sebagai signal kedua di akaun demo, bukan pengganti teknik utama.
 
+## 11. SnR multi-timeframe + simulasi akaun cent (`backtest/snr_mtf.py`, `backtest/cent_account_mc.py`)
+
+**SnR MTF.** Paras = swing high/low H1/H4/D1, sentuhan pertama, BOS M15, dengan atau tanpa trend D1. Diuji 104 kombinasi: **hanya 6% untung**. Set tengah (H4, fractal 3, RR 3, trend): 230 trade, PF 0.87, −22R. **Tidak digunakan.**
+
+**Akaun cent 1000 USC (deposit $10), Monte Carlo 12 bulan, 10,000 kali (blok bulanan):**
+- Di akaun cent, 0.01 lot XAUUSD = 1 USC setiap $1 pergerakan. Dengan SL emas sekarang ~$70, satu trade 0.01 lot = **~7% akaun**. Lot tak boleh lebih kecil, jadi "risiko 5%" tak boleh dikawal tepat sehingga akaun ~1,400 USC.
+
+| Senario (risiko ~7%/trade) | Median sebulan | Median selepas 1 tahun | Peluang jatuh separuh | Peluang hangus |
+|---|---|---|---|---|
+| Breakout + S/D, pasaran trend (2023 hingga 2026) | ~$1.60 | ~$30 | 3% | ~0% |
+| Breakout, pasaran mendatar (2014 hingga 2022) | −$0.34 | ~$8 | 25% | ~0% |
+| Breakout + S/D + SnR | ~$0.51 | ~$8 | 56% | **28%** |
+
 ## Nota
 - Jika folder ini di-merge ke `main`, Cloudflare Pages akan serve fail ini secara awam di robysultan.pages.dev/trading/. Tiada token atau rahsia dalam fail, tapi jika mahu ia private, pindahkan ke repo lain.
 - Token bot hanya dimasukkan dalam Inputs EA di MT5 anda, bukan dalam kod.
