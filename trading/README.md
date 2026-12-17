@@ -157,6 +157,11 @@ Untuk breakout news yang untung tipis tu:
 - Kelebihannya makin hilang: +8.6R (2023), +5.1R (2024), +1.5R (2025).
 - Kalau spread broker masa news +$2, untungnya jadi hampir sifar.
 
+### Ujian tambahan: drift jam/hari (`backtest/news_drift.py`)
+- **BUY 24 jam sebelum FOMC/CPI:** positif sedikit (t ≈ 1.7, 25 hingga 35 sampel). Tidak signifikan.
+- **Ikut kejutan data, pegang 3 hingga 5 hari:** RUGI (t −2.6). Bermaksud pasaran cenderung *berbalik* selepas reaksi pertama, walaupun selepas kesan trend naik emas dibuang. Tapi kesannya makin kecil setiap tahun (−0.34 → −0.13 → −0.06 ATR), dan tempoh pegangan bertindih. Belum cukup untuk dijadikan signal. Boleh dipantau.
+- **Ikut/lawan reaksi 4 jam pertama, pegang 1 hingga 5 hari:** tiada kelebihan.
+
 Kesimpulan: **tiada teknik news yang cukup kukuh untuk dijadikan signal.** News juga tidak perlu jadi penapis untuk teknik H4. Trade H4 yang berlaku selepas NFP/CPI/FOMC purata +0.90R, berbanding +0.75R untuk trade lain.
 
 ## Nota
