@@ -195,6 +195,32 @@ Pengajaran:
 - **Hati-hati:** XAU/XAG/NAS dipilih selepas melihat hasil, dan ketiga-tiganya dalam trend naik kuat 2019 hingga 2026. Jika pasaran mendatar, hasilnya akan lebih rendah, seperti emas 2014 hingga 2022.
 - Cara pasang: buka carta NAS100 (nama mungkin USTEC / US100 / NAS100 ikut broker), seret EA yang sama, guna **magic number berbeza**. Tiada perubahan kod diperlukan, kerana lot dikira ikut nilai simbol.
 
+## 10. Supply & demand multi-timeframe (`backtest/sd_mtf.py`)
+
+Zon diambil dari HTF. Entry di LTF.
+- **Zon:** candle base sebelum candle impuls. Badan impuls ≥ k × ATR, dan tutup di luar julat base. Sentuhan pertama sahaja. Zon batal jika harga tutup melepasi distal.
+- **Limit:** limit order di proksimal, SL di distal.
+- **Confirm:** harga sentuh zon, kemudian LTF tutup melepasi tertinggi/terendah N bar (BOS). SL = hujung sejak sentuhan.
+
+Emas, Jan 2023 hingga Dis 2026, M1, kos sebenar. Median purata/trade:
+
+| Kombinasi | Tanpa penapis trend | Dengan EMA200 D1 |
+|---|---|---|
+| D1 → limit | −0.19R | −0.24R |
+| H4 → limit | −0.29R | −0.19R |
+| H1 → M5 confirm | −0.13R | +0.18R |
+| D1 → M15 confirm | +0.16R | (terlalu sedikit trade) |
+| **H4 → M15 confirm** | +0.22R | **+0.37R** |
+
+Ujian kestabilan, **H4 zon → M15 BOS + EMA200 D1** (72 kombinasi k, RR, BOS, buffer, tetingkap):
+- 100% untung keseluruhan, 96% untung pada kedua-dua tempoh IS (2023 hingga 2024) dan OOS (2025 hingga 2026).
+- Set tengah (k = 1.5, BOS 8 bar, RR 3, buffer 0.1 ATR): **48 trade (~1 sebulan), menang 40%, PF 1.56, +0.36R/trade, +17R, DD 7R.**
+- Ikut tahun: 2023 +9.1R, 2024 +1.8R, 2025 +0.6R, 2026 +5.9R.
+- Tahan kos: dengan spread +$1, PF masih 1.43.
+- **Tapi:** sampel kecil (t = 1.36, belum signifikan). 20/48 trade berlaku semasa trade breakout H4 terbuka, jadi tidak sepenuhnya bebas.
+
+Kesimpulan: entry zon **set and forget rugi**. Zon HTF + pengesahan LTF + ikut trend D1 **positif dan stabil**, tapi belum terbukti. Sesuai sebagai signal kedua di akaun demo, bukan pengganti teknik utama.
+
 ## Nota
 - Jika folder ini di-merge ke `main`, Cloudflare Pages akan serve fail ini secara awam di robysultan.pages.dev/trading/. Tiada token atau rahsia dalam fail, tapi jika mahu ia private, pindahkan ke repo lain.
 - Token bot hanya dimasukkan dalam Inputs EA di MT5 anda, bukan dalam kod.
