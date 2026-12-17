@@ -8,6 +8,8 @@ Folder ini ada 3 benda:
 | `backtest/` | Kod Python yang menguji 6 teknik pada data tick sebenar XAUUSD, Jan 2023 hingga Dis 2026. |
 | `results/` | Keputusan: perbandingan teknik, grid parameter, senarai 106 trade, graf ekuiti. |
 
+> **Kemas kini penting (bahagian 9):** teknik yang sama diuji pada emas 2014 hingga 2022. Hasilnya **rugi sedikit** (PF 0.95). Keuntungan besar 2023 hingga 2026 banyak datang dari emas naik kuat. Jangkaan realistik jangka panjang: ~5% hingga 10% setahun pada risiko 1%, bukan 15% hingga 20%.
+>
 > **Amaran jujur.** Backtest bukan jaminan. Teknik ini untung kerana emas banyak bergerak dalam trend dari 2023 hingga 2026. Jika pasaran jadi mendatar untuk tempoh lama, ia akan rugi sedikit demi sedikit (contohnya Feb hingga Nov 2026 hampir rata). Mula di akaun **demo** sekurang-kurangnya 1 hingga 2 bulan.
 
 ---
@@ -163,6 +165,35 @@ Untuk breakout news yang untung tipis tu:
 - **Ikut/lawan reaksi 4 jam pertama, pegang 1 hingga 5 hari:** tiada kelebihan.
 
 Kesimpulan: **tiada teknik news yang cukup kukuh untuk dijadikan signal.** News juga tidak perlu jadi penapis untuk teknik H4. Trade H4 yang berlaku selepas NFP/CPI/FOMC purata +0.90R, berbanding +0.75R untuk trade lain.
+
+## 9. Pelbagai simbol (`backtest/multi.py`)
+
+Teknik dan parameter yang **sama** (tiada ubah suai) diuji pada data MT5 export H1/H4 (repo GitHub SoberCTrader). Data ni tiada spread, jadi spread biasa broker digunakan. Semakan kaedah: emas 2023 hingga 2026 dengan bar H1 = 64.3R, berbanding 64.7R dengan M1.
+
+| Simbol | Tempoh | Trade | PF | Jumlah | Catatan |
+|---|---|---|---|---|---|
+| XAUUSD | 2014 hingga 2026 | 308 | 1.25 | +51R | **2014 hingga 2022: −8R (PF 0.95).** Untung datang dari 2020 dan 2023 hingga 2026 |
+| XAGUSD | 2019 hingga 2026 | 197 | 1.22 | +29R | Rugi 2020 hingga 2023, untung 2024 hingga 2026 |
+| NAS100 | 2019 hingga 2026 | 190 | 1.38 | +46R | Paling konsisten: untung 2020 hingga 2024, rata 2025 hingga 2026 |
+| GBPJPY | 2019 hingga 2026 | 182 | 0.98 | −3R | Tiada kelebihan |
+| EURJPY | 2019 hingga 2026 | 186 | 0.85 | −21R | Rugi |
+| GBPUSD | 2019 hingga 2026 | 192 | 0.89 | −16R | Rugi |
+
+Gabungan portfolio, Jun 2019 hingga Nov 2026, kompaun, risiko setiap trade:
+
+| Gabungan | Trade/minggu | Risiko 0.5%: untung setahun / DD | Risiko 1%: untung setahun / DD |
+|---|---|---|---|
+| XAUUSD sahaja | 0.5 | 4.5% / 8% | 9.0% / 16% |
+| **XAUUSD + NAS100** | **1.0** | **7.4% / 9%** | **14.8% / 17%** |
+| XAUUSD + XAGUSD + NAS100 | 1.5 | 9.0% / 12% | 17.8% / 23% |
+| Semua 6 simbol | 2.9 | 5.4% / 17% | 9.4% / 32% |
+| 3 pair forex sahaja | 1.4 | −3.2% / 24% | −6.9% / 43% |
+
+Pengajaran:
+- Teknik breakout trend ni **tak sesuai untuk pair forex** (2019 hingga 2026).
+- Emas dan NAS100 hampir tiada korelasi (0.00). Bila digabungkan, signal jadi 2× ganda tapi drawdown naik sedikit sahaja.
+- **Hati-hati:** XAU/XAG/NAS dipilih selepas melihat hasil, dan ketiga-tiganya dalam trend naik kuat 2019 hingga 2026. Jika pasaran mendatar, hasilnya akan lebih rendah, seperti emas 2014 hingga 2022.
+- Cara pasang: buka carta NAS100 (nama mungkin USTEC / US100 / NAS100 ikut broker), seret EA yang sama, guna **magic number berbeza**. Tiada perubahan kod diperlukan, kerana lot dikira ikut nilai simbol.
 
 ## Nota
 - Jika folder ini di-merge ke `main`, Cloudflare Pages akan serve fail ini secara awam di robysultan.pages.dev/trading/. Tiada token atau rahsia dalam fail, tapi jika mahu ia private, pindahkan ke repo lain.
