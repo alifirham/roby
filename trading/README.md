@@ -304,6 +304,33 @@ Kesimpulan:
 - Kelebihan trend mula muncul pada M15 dan menjadi jelas pada H4. Sebab itu teknik H4 berfungsi.
 - **Tiada teknik scalping 3 hingga 5 setup/hari yang lulus ujian.**
 
+## 15. Teknik yang menjadi, pada timeframe kecil (`backtest/scale_down.py`)
+
+Parameter sama (40 bar, SL 2 ATR, TP 3R, EMA200; zon k = 1.5, BOS 8, RR 3). Hanya timeframe diubah.
+
+| Teknik A (breakout) | Setup/hari | Purata/trade | 2023 hingga 2024 | 2025 hingga 2026 | Kos/trade |
+|---|---|---|---|---|---|
+| **H4 + D1 (asal)** | 0.09 | **+0.60R** | +0.44 | +0.74 | 0.02R |
+| H1 + D1 | 0.29 | +0.18R | +0.03 | +0.33 | 0.04R |
+| M30 + H4 | 0.61 | +0.06R | −0.07 | +0.18 | 0.05R |
+| M15 + D1 | 1.04 | +0.03R | −0.10 | +0.15 | 0.07R |
+| M5 + H1 | 3.41 | −0.12R | −0.19 | −0.04 | 0.12R |
+| M1 + M5 | 21.0 | −0.35R | −0.49 | −0.19 | 0.28R |
+
+| Teknik B (S/D) | Setup/hari | Purata/trade |
+|---|---|---|
+| **H4 → M15 (asal)** | 0.04 | **+0.36R** |
+| H1 → M5 | 0.12 | +0.00R |
+| H1 → M15 | 0.07 | −0.02R |
+| M30 → M5 | 0.18 | −0.08R |
+| M15 → M5 | 0.23 | −0.01R |
+| M15 → M1 | 0.51 | −0.12R |
+
+Kesimpulan:
+- Kelebihan jatuh setiap kali timeframe dikecilkan. Pada M5 dan ke bawah, kedua-dua teknik rugi.
+- Timeframe M15 hingga H1 hanya untung pada 2025 hingga 2026 (trend kuat), dan rugi atau rata pada 2023 hingga 2024.
+- **H1 + D1** ialah kompromi terbaik: ~2 setup seminggu, +0.18R. Tapi 2023 hingga 2024 hampir kosong. Belum cukup kukuh.
+
 ## Nota
 - Jika folder ini di-merge ke `main`, Cloudflare Pages akan serve fail ini secara awam di robysultan.pages.dev/trading/. Tiada token atau rahsia dalam fail, tapi jika mahu ia private, pindahkan ke repo lain.
 - Token bot hanya dimasukkan dalam Inputs EA di MT5 anda, bukan dalam kod.
